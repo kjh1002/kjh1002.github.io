@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이지렌트 | 김준혁</title>
+<meta name="description" content="월세 카드 납부 서비스 이지렌트의 화면, 구조, 운영 중 겪은 문제와 해결 과정입니다.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg class="hide" width="0" height="0" aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter></svg>
+<div class="wrap">
+  <nav class="nav" aria-label="구역 이동">
+    <a href="index.html#projects">← 처음으로</a><a href="#screens">화면</a><a href="#infra">구성</a><a href="#cases">문제와 해결</a><a href="#ops">운영</a>
+  </nav>
+
+  <header class="card">
+    <p class="label"><b>01</b>월세 카드 납부 서비스</p>
+    <h1><img src="img/easyrent-logo.svg" alt="" height="34" style="display:inline;vertical-align:-3px;margin-right:12px">이지렌트</h1>
+    <p class="lead">세입자가 카드로 월세를 내면 납부일에 맞춰 임대인 계좌로 송금하는 서비스입니다.</p>
+    <table>
+      <tr><th>기간</th><td>2026년 3월 ~ 현재 (운영 중)</td></tr>
+      <tr><th>팀</th><td>3명 · 노드코퍼레이션 프리랜서로 참여</td></tr>
+      <tr><th>맡은 일</th><td>서버와 관리자 화면 개발, DB 변경 관리, 배포와 운영, 모니터링과 보안</td></tr>
+      <tr><th>계약</th><td>발주처 신영에스엘피와 약 5,700만 원 규모의 개발 계약, 납품 완료</td></tr>
+    </table>
+    <ul class="nums">
+      <li><b>5,700만 원</b>개발 계약 규모(약)</li>
+      <li><b>40여 건</b>서버 저장소에 병합한 PR</li>
+      <li><b>24분</b>로그인 공격을 알아챈 시간</li>
+      <li><b>70분</b>운영 서버에 수정을 반영한 시간</li>
+    </ul>
+    <div class="links">
+      <a class="go" href="https://slp-easyrent.co.kr">서비스 열기</a>
+      <a href="https://github.com/kjh1002/easyrent-backend">서버 코드</a>
+      <a href="https://github.com/kjh1002/easyrent-admin">관리자 화면 코드</a>
+      <a href="https://github.com/kjh1002/easyrent-frontend">사용자 화면 코드</a>
+    </div>
+  </header>
+
+  <section class="card" id="screens">
+    <p class="label"><b>화면</b>세입자가 쓰는 화면과 운영자가 쓰는 화면</p>
+    <h2>실제 화면</h2>
+    <p>아래 화면은 실제 회원 정보가 보이지 않도록 예시 데이터를 넣어 찍었습니다.</p>
+    <div class="gallery">
+      <figure><img class="phone" src="img/er-01_home.png" alt="홈 화면"><figcaption>홈. 이번 달 월세와 납부 예정일</figcaption></figure>
+      <figure><img class="phone" src="img/er-02_contract_info.png" alt="임차인 정보와 월세 입력 화면"><figcaption>월세와 관리비 입력</figcaption></figure>
+      <figure><img class="phone" src="img/er-03_contract_upload.png" alt="임대차 계약서 등록 화면"><figcaption>임대차 계약서 등록</figcaption></figure>
+      <figure><img class="phone" src="img/er-04_pay_info.png" alt="결제 정보 화면"><figcaption>수수료와 예상 결제 금액</figcaption></figure>
+      <figure><img class="phone" src="img/er-05_pay_list.png" alt="등록한 월세 목록 화면"><figcaption>등록한 월세 목록</figcaption></figure>
+    </div>
+    <figure class="wide">
+      <img src="img/er-admin.jpg" alt="관리자 화면의 계약서 검수 목록. 승인, 검수 대기, 반려 건수가 위에 보이고 아래에 계약 목록이 있습니다.">
+      <figcaption>관리자 화면의 계약서 검수. AI가 계약서에서 읽은 임대인, 월세, 계좌, 주소를 세입자가 입력한 값과 대조하고, 어긋난 건은 운영자가 직접 확인합니다.</figcaption>
+    </figure>
+  </section>
+
+  <section class="card" id="infra">
+    <p class="label"><b>구성</b>요청이 지나가는 길</p>
+    <h2>서비스 구성</h2>
+    <p>세입자의 결제 요청은 서버를 거쳐 결제대행사로 가고, 납부일이 되면 서버가 송금 대상을 골라 임대인 계좌로 이체를 요청합니다.</p>
+    <div class="flow">
+      <div class="col">
+        <div class="box plain"><b>세입자 화면</b>모바일 웹</div>
+        <div class="box plain"><b>관리자 화면</b>개발·운영·단지별 3단계 권한</div>
+      </div>
+      <i>→</i>
+      <div class="col">
+        <div class="box"><b>Cloudflare</b>방화벽과 접속 제한</div>
+        <div class="box"><b>Spring Boot 서버 (Oracle Cloud)</b>계약 등록과 검수, 결제, 송금 대상 선별, 이체 결과 통지 검증</div>
+        <div class="box"><b>MariaDB · Redis · 파일 저장소</b>회원·계약·결제 기록, 문자 인증번호, 계약서 사진</div>
+      </div>
+      <i>→</i>
+      <div class="col">
+        <div class="box plain"><b>다날</b>카드 결제</div>
+        <div class="box plain"><b>빅스페이먼츠</b>임대인 계좌 송금</div>
+        <div class="box plain"><b>Gemini</b>계약서 읽기</div>
+        <div class="box plain"><b>Prometheus · Grafana</b>지표 수집, 이상 징후는 Discord 알림</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="cases">
+    <p class="label"><b>문제와 해결</b>운영하며 겪은 일 세 가지</p>
+    <h2>문제와 해결</h2>
+
+    <h3>관리자 로그인 공격을 알림으로 알고 막았습니다</h3>
+    <dl class="case">
+      <dt>공격</dt><dd>2026년 12월, 한 IP가 자동화 도구로 약 6,780건의 요청을 보내며 개발 서버의 관리자 비밀번호를 대입했습니다.</dd>
+      <dt>결함</dt><dd>5회 실패하면 잠기게 해 두었지만, 아이디의 대소문자를 바꾸면 실패 횟수가 따로 세어져 개발 서버 관리자 계정 하나가 뚫렸습니다. 운영 서버와 회원 데이터에는 접근하지 못했습니다.</dd>
+      <dt>인지</dt><dd>로그인 실패 급증 알림으로 공격 시작 <strong>24분 만에</strong> 알았습니다.</dd>
+      <dt>차단</dt><dd>침입 <strong>40분 뒤</strong> 해당 계정을 지우고 로그인 토큰 서명 키를 교체했습니다.</dd>
+      <dt>수정</dt><dd>알림을 받은 지 <strong>70분 만에</strong> 운영 서버까지 배포했습니다. 잠금 횟수를 계정 기준으로 세고, 같은 IP에서 10회 실패하면 15분간 차단합니다.</dd>
+      <dt>재공격</dt><dd>같은 날 오후 같은 IP가 130건을 다시 보냈지만 <strong>4분 만에 자동으로 차단</strong>됐습니다.</dd>
+    </dl>
+
+    <h3>가입 혜택은 전화번호당 한 번만 지급합니다</h3>
+    <dl class="case">
+      <dt>문제</dt><dd>가입할 때 주는 쿠폰을 한 번 쓰고 탈퇴한 뒤 다시 가입하면 계속 받을 수 있었습니다.</dd>
+      <dt>고민</dt><dd>같은 사람인지 알아보려면 탈퇴한 뒤에도 식별값을 남겨야 하는데, 이 값도 개인정보입니다. 본인인증을 추가하면 가입이 번거로워집니다.</dd>
+      <dt>조치</dt><dd>전화번호 원본은 탈퇴와 함께 지우고 <strong>되돌릴 수 없게 변환한 값만 1년</strong> 보관합니다.</dd>
+      <dt>근거</dt><dd>개인정보 보호법 제15조 제1항 제6호(정당한 이익)를 확인하고, 보관 항목과 기간을 개인정보 처리방침에 적었습니다.</dd>
+    </dl>
+
+    <h3>화면에는 승인인데 서버에는 검수 대기로 남던 계약</h3>
+    <dl class="case">
+      <dt>문제</dt><dd>계약서를 읽는 작업이 AI가 문서를 읽는 데 성공한 시점에 완료로 처리됐습니다. 세입자 화면에는 승인으로 뜨는데, 그 뒤 입력값 대조에서 불일치가 나오면 서버에는 검수 대기로 남았습니다.</dd>
+      <dt>조치</dt><dd>대조 단계가 불일치 사유를 돌려주게 바꾸고, 대조까지 끝난 뒤의 최종 결과로 작업을 완료하게 순서를 옮겼습니다.</dd>
+      <dt>안전장치</dt><dd>계약서에서 읽은 월세가 150만 원 이상이면 AI의 답과 무관하게 자동 승인을 막고 운영자가 확인합니다.</dd>
+    </dl>
+  </section>
+
+  <section class="card" id="ops">
+    <p class="label"><b>운영</b>출시한 뒤에 하는 일</p>
+    <h2>운영 상황</h2>
+    <table>
+      <tr><th>운영 주소</th><td><a href="https://slp-easyrent.co.kr">slp-easyrent.co.kr</a></td></tr>
+      <tr><th>지켜보는 것</th><td>서버 상태와 로그인 실패 수 같은 지표를 수집하고, 급증하면 알림을 받습니다.</td></tr>
+      <tr><th>배포</th><td>코드가 병합되면 테스트를 거쳐 서버에 반영됩니다. 반영된 뒤에는 서버에서 변경 사항을 직접 확인합니다.</td></tr>
+      <tr><th>DB 변경</th><td>스키마 변경은 번호를 붙인 변경 파일로 관리해 개발 서버와 운영 서버가 같은 순서로 바뀝니다.</td></tr>
+      <tr><th>같은 기능의 서비스</th><td>같은 월세 납부 기능을 다른 운영사용으로 옮긴 <a href="https://zettepay.com">제때</a>도 함께 맡아, 한쪽에서 고친 결제 로직을 다른 쪽에 반영합니다.</td></tr>
+    </table>
+    <div class="links"><a class="in" href="photoguard.html">다음 프로젝트 · 우리반 사진지킴이</a></div>
+  </section>
+  <footer><a href="index.html">김준혁 포트폴리오 처음으로</a></footer>
+</div>
+</body>
+</html>

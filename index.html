@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>김준혁 (Kim Junhyuk) | 소프트웨어 개발자</title>
+<meta name="description" content="월세 카드 납부 서비스 이지렌트와 우리반 사진지킴이를 만들고 운영한 김준혁의 포트폴리오입니다.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg class="hide" width="0" height="0" aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter></svg>
+<div class="wrap">
+  <nav class="nav" aria-label="구역 이동">
+    <a href="#intro">소개</a><a href="#projects">프로젝트</a><a href="#more">그 밖의 작업</a><a href="#career">이력</a>
+  </nav>
+
+  <header class="card split" id="intro">
+    <div>
+      <p class="label">소프트웨어 개발자</p>
+      <h1>김준혁 <small>(Kim Junhyuk)</small></h1>
+      <p class="lead">개발이란 정성이라고 생각합니다. 무엇을 만드는지, 왜 만들어야 하는지부터 고민하고 정성을 다해 만듭니다.</p>
+      <p>화면에서 시작해 서버와 인프라, 보안으로 범위를 넓혔고, 지금은 서비스가 지켜야 할 법까지 공부하고 있습니다. 월세 카드 납부 서비스 <strong>이지렌트</strong>를 프리랜서로 개발해 납품한 뒤 운영하고 있고, <strong>우리반 사진지킴이</strong>로 소프트웨어 개발보안 경진대회 최우수상을 받았습니다.</p>
+      <p>서경대학교 소프트웨어학과 4학년이며 2027년 2월에 졸업합니다.</p>
+      <div class="links"><a href="https://github.com/kjh1002">깃허브</a></div>
+    </div>
+    <figure class="card polaroid">
+      <img src="img/me.png" alt="김준혁 증명사진">
+      <p>반갑습니다</p>
+    </figure>
+  </header>
+
+  <main id="projects">
+    <section class="card split">
+      <div>
+        <p class="label"><b>01</b>월세 카드 납부 서비스</p>
+        <h2>이지렌트</h2>
+        <p>세입자가 카드로 월세를 내면 납부일에 맞춰 임대인 계좌로 송금하는 서비스입니다. 프리랜서로 참여해 서버와 관리자 화면을 개발하고 배포와 운영까지 맡고 있습니다.</p>
+        <h3>발주처와 만나 계약하고 납품까지</h3>
+        <p>발주처와 결제대행사의 담당자를 직접 만나 결제 조건을 정했고, 카드 결제와 송금을 연동해 약 5,700만 원 규모의 개발 계약을 납품했습니다. 출시 뒤에 있었던 관리자 로그인 공격은 알림으로 24분 만에 알고 70분 만에 운영 서버까지 고쳤습니다.</p>
+        <div class="links">
+          <a class="go in" href="easyrent.html">자세히 보기</a>
+          <a href="https://slp-easyrent.co.kr">서비스 열기</a>
+          <a href="https://github.com/kjh1002/easyrent-backend">소스 코드</a>
+        </div>
+      </div>
+      <div class="shot">
+        <div class="phones">
+          <img class="phone" src="img/er-01_home.png" alt="이지렌트 홈 화면. 이번 달 월세 금액과 납부 예정일이 보입니다.">
+          <img class="phone" src="img/er-04_pay_info.png" alt="이지렌트 결제 정보 화면. 임대인 계좌와 수수료, 예상 결제 금액이 보입니다.">
+        </div>
+        <p class="note">지금도 운영하고 있어요</p>
+      </div>
+    </section>
+
+    <section class="card split">
+      <div>
+        <p class="label"><b>02</b>아이 얼굴을 가려 사진을 공유하는 서비스</p>
+        <h2>우리반 사진지킴이</h2>
+        <p>단체 사진에는 얼굴을 공개해도 되는 아이와 가려야 하는 아이가 함께 찍힙니다. 교사가 쓰던 알림장에서 사진을 열고, 얼굴이 가려진 상태에서 공개할 아이만 선택할 수 있게 했습니다.</p>
+        <h3>원본 사진을 서버에 남기지 않습니다</h3>
+        <p>얼굴 탐지를 교사의 브라우저 안에서 돌려 원본이 밖으로 나가지 않습니다. 2인 팀에서 서버와 인프라, 테스트를 맡았고, 대회의 보안약점 검사에서 소스 55개, 9,989줄에 0건을 받았습니다.</p>
+        <div class="links">
+          <a class="go in" href="photoguard.html">자세히 보기</a>
+          <a href="https://photo-guard.cloud">서비스 열기</a>
+          <a href="https://github.com/kjh1002/photo-guard-be">소스 코드</a>
+        </div>
+      </div>
+      <div class="shot">
+        <div class="frame"><img src="img/pg-03-auto-mask.jpg" alt="사진지킴이 편집 화면. 단체 사진 속 아이들의 얼굴이 모두 가려져 있고 오른쪽에 얼굴 목록이 있습니다."></div>
+        <p class="note">처음엔 전부 가린 채로 시작해요</p>
+      </div>
+    </section>
+
+    <section class="card" id="more">
+      <p class="label"><b>03</b>함께 만들었거나 혼자 만든 것들</p>
+      <h2>그 밖의 작업</h2>
+      <div class="grid">
+        <article><span class="tag">혼자 개발 · 2026. 08 ~ 12 · 종료</span><h3>품록 · PUMLOG</h3><p>영수증을 등록하면 제품별 보증 조건과 A/S 접수처, 중고 시세를 한곳에서 볼 수 있습니다. AI가 조사한 보증기간을 어디까지 믿을지, 값의 출처에 따라 덮어쓸지 제안만 할지를 나누는 규칙을 만들었습니다.</p><a href="pumlog.html">자세히 보기 →</a></article>
+        <article><span class="tag">운영 중</span><h3>제때 · ZETTE</h3><p>이지렌트와 같은 월세 납부 기능을 다른 운영사에서도 쓸 수 있게 한 서비스입니다. 두 서비스의 서버와 관리자 화면을 맡아 한쪽에서 고친 결제 로직을 다른 쪽에도 반영했습니다.</p><a href="https://zettepay.com">zettepay.com ↗</a></article>
+        <article><span class="tag">운영 중 · 계약 1,300만 원</span><h3>서경대 부트캠프 홈페이지 · LMS</h3><p>수강 신청부터 출석과 이수 여부까지 확인하는 시스템입니다. 화면 개발과 교내 서버 배포를 맡았습니다. 3개 트랙의 학습자 154명이 쓰고 있고, 화면 약 30개, API 121개, 테이블 29개 규모입니다.</p><a href="https://bootcamp.skuniv.ac.kr">bootcamp.skuniv.ac.kr ↗</a></article>
+        <article><span class="tag">연합 공모전 대상 · 4인 팀</span><h3>캠퍼스 학습실</h3><p>교수가 강의 자료를 올리면 AI가 퀴즈를 만들고, 교수가 검토한 문제만 학생에게 공개합니다. 시연 화면과 교수·학생별 사용 절차를 결과보고서로 정리했습니다.</p><a href="campus.html">자세히 보기 →</a></article>
+        <article><span class="tag">운영 중</span><h3>홈옵션</h3><p>아파트 입주 예정자가 3D로 집을 둘러보며 옵션을 고르고 결제하는 서비스입니다. 주문·결제 서버를 만들고 기존 주문 API를 이 서버로 옮겼습니다.</p><a href="https://homeoption.co.kr">homeoption.co.kr ↗</a></article>
+        <article><span class="tag">도구</span><h3>OpenCheckup</h3><p>GitHub 저장소를 분석해 프로젝트에 쓴 오픈소스 목록을 TTA 표준 형식의 소프트웨어 구성 명세서(SBOM)로 만들어 줍니다.</p></article>
+      </div>
+    </section>
+
+    <section class="card" id="career">
+      <p class="label"><b>04</b>경력 · 수상 · 자격 · 학력</p>
+      <h2>이력</h2>
+      <details open>
+        <summary><span>2026. 03 — 현재</span><b>노드코퍼레이션</b><span>프리랜서 개발자</span></summary>
+        <div class="body"><dl>
+          <dt>결제와 송금</dt><dd>발주처·결제대행사와 조건을 정하고 카드 결제와 송금을 연동했습니다.</dd>
+          <dt>관리자 화면</dt><dd>운영자가 당일 송금 예정 건과 이체 실패 건을 한눈에 볼 수 있도록 구분했습니다.</dd>
+          <dt>배포와 운영</dt><dd>서버와 배포 환경을 구성하고, 출시 뒤에도 서버 상태와 로그인 실패 같은 지표를 보며 이상 징후를 알림으로 받습니다.</dd>
+        </dl></div>
+      </details>
+      <details>
+        <summary><span>2026</span><b>수상</b><span>4건</span></summary>
+        <div class="body"><dl>
+          <dt>최우수상</dt><dd>제13회 소프트웨어 개발보안 경진대회, 전남광주통합특별시장상 · 우리반 사진지킴이, 2인 팀</dd>
+          <dt>대상</dt><dd>서경대학교 이공대학 소프트웨어학과 × 전자컴퓨터공학과 연합 공모전 · 캠퍼스 학습실</dd>
+          <dt>동상(브론즈)</dt><dd>2026 서경SW아카데미 프로젝트 발표회 · 서경 SW아카데미, ㈜헥토</dd>
+          <dt>최우수 성적발전상</dt><dd>대학·기업 협력형 SW아카데미 프로젝트개발 경진대회 · 서경대학교</dd>
+        </dl></div>
+      </details>
+      <details>
+        <summary><span>2026</span><b>자격 · 어학</b><span>3건, 1건 공부 중</span></summary>
+        <div class="body"><dl>
+          <dt>정보처리기사</dt><dd>2026. 12 · 한국산업인력공단</dd>
+          <dt>PCCP Java Lv.3</dt><dd>2026. 10 · 프로그래머스 코딩전문역량인증</dd>
+          <dt>TOEIC Speaking</dt><dd>IM3 (130점) · 2026. 11</dd>
+          <dt>개인정보관리사</dt><dd>CPPG, 공부 중</dd>
+        </dl></div>
+      </details>
+      <details>
+        <summary><span>2021. 03 — 2027. 02</span><b>서경대학교</b><span>소프트웨어학과</span></summary>
+        <div class="body"><dl>
+          <dt>성적</dt><dd>3.68 / 4.5 · 2027년 2월 졸업 예정</dd>
+          <dt>학생회</dt><dd>소프트웨어학과 학생회 2년(2024. 03 ~ 2025. 12). 학과 행사와 교내 개발 공모전, 해커톤을 운영했습니다.</dd>
+          <dt>멋쟁이사자처럼</dt><dd>13기 프론트엔드 파트 (2025. 03 ~ 2025. 12)</dd>
+          <dt>밴드 그라미</dt><dd>보컬로 학교 축제와 공연장 무대에 섰습니다.</dd>
+        </dl></div>
+      </details>
+    </section>
+  </main>
+  <footer>김준혁 · <a href="https://github.com/kjh1002">github.com/kjh1002</a></footer>
+</div>
+</body>
+</html>

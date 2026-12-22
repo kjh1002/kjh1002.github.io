@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>품록 · PUMLOG | 김준혁</title>
+<meta name="description" content="영수증으로 제품 보증을 관리하는 서비스 품록의 화면과 AWS 구성, 만들며 정한 규칙입니다.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg class="hide" width="0" height="0" aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter></svg>
+<div class="wrap">
+  <nav class="nav" aria-label="구역 이동">
+    <a href="index.html#more">← 처음으로</a><a href="#infra">구성</a><a href="#cases">만들며 정한 것</a>
+  </nav>
+
+  <header class="card">
+    <p class="label"><b>03</b>영수증으로 제품 보증을 관리하는 서비스</p>
+    <h1><img src="img/pumlog.svg" alt="" height="40" style="display:inline;vertical-align:-5px;margin-right:12px">품록 · PUMLOG</h1>
+    <p class="lead">제품을 수리하거나 중고로 팔 때 영수증과 보증 조건을 다시 찾는 수고를 덜고 싶었습니다. 품록에 영수증을 등록하면 제품별 보증 조건과 A/S 접수처, 중고 시세를 한곳에서 확인할 수 있습니다.</p>
+    <table>
+      <tr><th>기간</th><td>2026년 8월 ~ 12월 (코드 작성은 11월 9일부터) · 종료</td></tr>
+      <tr><th>맡은 일</th><td>기획, 화면, 서버, AWS 배포</td></tr>
+      <tr><th>성과</th><td>2026 서경SW아카데미 프로젝트 발표회 동상(브론즈)</td></tr>
+    </table>
+  </header>
+
+  <section class="card" id="infra">
+    <p class="label"><b>구성</b>AWS 위에 올린 구조</p>
+    <h2>시스템 구성</h2>
+    <p>웹 요청은 CloudFront와 로드밸런서를 거쳐 서버로 가고, 영수증 사진은 Amazon Bedrock의 Claude가 읽습니다. 중고 시세는 정해진 주기로 수집해 파일로 쌓은 뒤 서버가 순서대로 받아 적재합니다.</p>
+    <figure class="wide"><img src="img/pum-system.jpg" alt="품록 AWS 시스템 구성도 전체"></figure>
+  </section>
+
+  <section class="card" id="cases">
+    <p class="label"><b>규칙</b>AI가 읽은 값을 어디까지 믿을지</p>
+    <h2>만들며 정한 것</h2>
+    <h3>보증기간은 값의 출처를 보고 반영합니다</h3>
+    <dl class="case">
+      <dt>문제</dt><dd>AI가 제조사 공식 페이지에서 보증기간을 조사해 오는데, 사용자가 직접 넣은 값이나 문서에서 읽은 값까지 조사 결과로 덮어쓰면 안 됩니다.</dd>
+      <dt>규칙</dt><dd>저장된 값이 기본값이거나 이전 조사 결과면 새 조사 결과로 바꾸고, 사용자가 넣었거나 문서에서 읽은 값이면 제안만 합니다. 0개월이거나 120개월을 넘는 조사 결과는 반영하지 않습니다.</dd>
+      <dt>확인</dt><dd>이 판단을 함수 하나로 모으고 경우마다 테스트를 붙였습니다.</dd>
+    </dl>
+    <h3>구매일이 서로 다르면 사용자가 고릅니다</h3>
+    <dl class="case">
+      <dt>문제</dt><dd>같은 제품의 영수증 두 장에서 AI가 서로 다른 구매일을 읽는 일이 있었습니다.</dd>
+      <dt>조치</dt><dd>어느 한쪽을 자동으로 고르지 않고 두 날짜를 모두 보여 준 뒤 사용자가 선택하게 했습니다.</dd>
+    </dl>
+    <h3>늦게 도착한 옛 시세가 최신 가격을 덮지 않습니다</h3>
+    <dl class="case">
+      <dt>문제</dt><dd>시세 파일이 수집한 순서대로 도착하지 않을 수 있습니다.</dd>
+      <dt>조치</dt><dd>도착한 순서가 아니라 수집한 시각을 기준으로 적재하고, 가장 최근에 수집한 가격이 남는지 테스트했습니다.</dd>
+    </dl>
+    <h3>공유 카드는 열람 코드가 있어야 열립니다</h3>
+    <dl class="case">
+      <dt>조치</dt><dd>링크만으로 열리지 않도록 숫자 6자리 열람 코드를 넣었고, 5번 틀리면 공유가 멈춥니다.</dd>
+    </dl>
+    <div class="links"><a class="in" href="campus.html">다음 · 캠퍼스 학습실</a></div>
+  </section>
+  <footer><a href="index.html">김준혁 포트폴리오 처음으로</a></footer>
+</div>
+</body>
+</html>
