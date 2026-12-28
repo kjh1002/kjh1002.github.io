@@ -136,6 +136,10 @@ figure.wide { margin-top: 26px; }
 .box b { display: block; color: var(--ink); font-size: 15.5px; }
 .box.plain { background: none; border-color: var(--rule); }
 
+.zone { display: grid; gap: 12px; align-self: stretch; align-content: start; border: 1.5px dashed var(--soft); border-radius: 10px; padding: 12px 14px 16px; }
+.zone > span { font-size: 13.5px; font-weight: 700; color: var(--accent); }
+.mgmt { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 14px 0 26px; }
+
 .case { display: grid; grid-template-columns: 110px 1fr; gap: 0 20px; margin: 14px 0 0; }
 .case dt { font-weight: 700; color: var(--main); padding: 10px 0; border-top: 1.5px solid var(--rule); }
 .case dd { margin: 0; padding: 10px 0; border-top: 1.5px solid var(--rule); color: var(--soft); }
@@ -153,6 +157,7 @@ footer a { font-weight: 600; }
   .card { padding: 30px 22px; margin-bottom: 40px; }
   .split, .two, .flow, .grid { grid-template-columns: 1fr; gap: 36px; }
   .grid { gap: 0; }
+  .mgmt { grid-template-columns: 1fr; }
   .flow > i { transform: rotate(90deg); justify-self: center; }
   .polaroid { justify-self: center; }
   .nums { grid-template-columns: 1fr 1fr; }
