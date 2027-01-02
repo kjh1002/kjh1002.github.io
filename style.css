@@ -70,7 +70,7 @@ h1::after, h2::after {
 }
 h3 { font-size: 19px; margin: 38px 0 6px; letter-spacing: -.01em; }
 p { margin: 0 0 12px; color: var(--soft); }
-p strong, li strong, td strong { color: var(--ink); }
+p strong, li strong, td strong, dd strong { color: var(--ink); }
 .lead { color: var(--ink); }
 
 .links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 30px; margin-top: 34px; }
